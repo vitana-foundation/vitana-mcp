@@ -1,0 +1,67 @@
+# Synthetic np-FDO record exercising every optional block: one materialisation with checksum and
+# FAIA statements in all three graphs. Built from reference/record-skeleton.trig; not a real record.
+@prefix this: <http://purl.org/nanopub/temp/npfdo-full/> .
+@prefix sub: <http://purl.org/nanopub/temp/npfdo-full/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix orcid: <https://orcid.org/> .
+
+sub:Head {
+  this: a np:Nanopublication ;
+    np:hasAssertion sub:assertion ;
+    np:hasProvenance sub:provenance ;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  sub:deck a npfdo:SlideDeck ;
+    rdfs:label "Example: np-FDO in five slides"@en ;
+    dct:description "A synthetic slide deck used to test the checker."@en ;
+    dct:creator orcid:0000-0001-8888-635X ;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI .
+
+  sub:file fdof:materializes sub:deck ;
+    dcat:accessURL <https://example.org/deck> ;
+    dcat:downloadURL <https://example.org/deck.pdf> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/pdf> ;
+    dcat:byteSize "12345"^^xsd:nonNegativeInteger ;
+    dct:issued "2026-10-01"^^xsd:date ;
+    spdx:checksum sub:checksum .
+  sub:checksum a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "fde7fc201133b7eaa340fc90ebb9ed8ff5eb96529f198229759a385cd4a8c140" .
+}
+
+sub:provenance {
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X ;
+    prov:wasGeneratedBy sub:activity .
+  sub:activity a prov:Activity ;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI ;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI ;
+    faia_ont:systemAttribution "Claude" ;
+    faia_ont:systemVersion "claude-opus-5-5" .
+}
+
+sub:pubinfo {
+  this: npx:hasNanopubType npfdo:FDORecord ;
+    npx:introduces sub:deck ;
+    dct:conformsTo <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI> ;
+    dct:created "2026-10-27T12:00:00Z"^^xsd:dateTime ;
+    dct:creator orcid:0000-0001-8888-635X ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RA5OrG1-PCAa3Z4kTLKTxq8lhgNAsopAtQM5h0-xj3MSA/template> ;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU> ;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RAQV2LjRzG8BQ8wXb6Kbyytc8vVAUeS4pFdoOkG2WA_yI/template>, <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>, <https://w3id.org/np/RALmzqHlrRfeTD8ESZdKFyDNYY6eFuyQ8GAe_4N5eVytc>, <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8> ;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/HCC"^^xsd:anyURI .
+}
