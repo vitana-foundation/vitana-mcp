@@ -1,0 +1,10 @@
+npfdo-mcp
+Copyright 2026 Snip Innovations
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes material by Erik Schultes:
+- pinned values and rules taken from npfdo-skills
+  (https://github.com/easchultes/npfdo-skills), code Apache-2.0, documentation CC BY 4.0;
+- the test fixtures in test/fixtures/golden/, copies of the published records in
+  npfdo-core (https://github.com/easchultes/npfdo-core), CC BY 4.0.

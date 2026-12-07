@@ -151,5 +151,9 @@ src/
 
 ## Licence and attribution
 
+Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Snip Innovations; see [`NOTICE`](NOTICE).
+
 The pinned values and rules are taken from `npfdo-skills` (docs CC BY 4.0, code Apache-2.0) and
-`npfdo-core`, both by Erik Schultes. The golden fixtures are copies of the published records in `npfdo-core`.
+`npfdo-core` (CC BY 4.0), both by Erik Schultes. The golden fixtures are copies of the published records in `npfdo-core`.
+
+Security problems: see [`SECURITY.md`](SECURITY.md).
