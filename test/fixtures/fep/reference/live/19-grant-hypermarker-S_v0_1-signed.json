@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/19-grant-hypermarker-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAFcT5C7EplEeFQe-cP5oka-qTUaXmnMcMHXYT4BKdMgc",
+ "referents": [
+  "https://w3id.org/np/RAqPI5P_bjQXJil1M2jl_pCUQ9aSEJ0SxRcf24SRcLnHQ/grant"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

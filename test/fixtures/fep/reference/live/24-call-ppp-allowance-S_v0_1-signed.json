@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/24-call-ppp-allowance-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RA3no7o8IGbIX82BKHXyFpcxiw-9QFDXzjdAN1XP9fBjY",
+ "referents": [
+  "https://w3id.org/np/RArJ3YwHg1LtlbDkHmz3I1BTrJeSuohfsJy4pfmCFnN7w/PPP\u2011Allowance-Call"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

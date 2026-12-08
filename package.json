@@ -1,10 +1,10 @@
 {
   "name": "npfdo-mcp",
-  "version": "0.1.0",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "description": "MCP server that checks np-FDO records (nanopublications) against the npfdo-mint skill rules",
+  "description": "MCP FAIR Endpoint: resolve, find and validate np-FDO records (nanopublications) on the nanopublication network",
   "scripts": {
     "start": "bun src/http.ts",
     "stdio": "bun src/stdio.ts",
@@ -14,12 +14,16 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@rdfjs/dataset": "2",
+    "@zazuko/env": "3",
     "n3": "^2.13.12",
+    "rdf-validate-shacl": "0.7.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",
     "@types/n3": "^1.26.5",
+    "oxigraph": "0.5.13",
     "typescript": "^7.0.2"
   }
 }

@@ -1,0 +1,18 @@
+{
+ "record": "fixtures/agentpack/mac-fixture-N5.trig",
+ "nanopub": "http://purl.org/nanopub/temp/npfdo-mac-fixture-N5/",
+ "referents": [
+  "http://purl.org/nanopub/temp/npfdo-mac-fixture-N5/referent"
+ ],
+ "verdict": "non-conformant",
+ "findings": [
+  {
+   "graph": "assertion",
+   "severity": "Violation",
+   "focus": "http://purl.org/nanopub/temp/npfdo-mac-fixture-N5/file",
+   "path": "http://www.w3.org/ns/dcat#accessService",
+   "message": "MAC-3 (MAC access profile): dcat:accessService refers to a service object by IRI.",
+   "shape": "https://w3id.org/lmac/shapes/access#MAC-3-service-reference"
+  }
+ ]
+}

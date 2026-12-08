@@ -1,0 +1,81 @@
+@prefix this: <https://w3id.org/np/RA6jJzoyjLdG8Ze6TjRt2rtziwdjH1dHHhAGVkvpH2KpM> .
+@prefix sub: <https://w3id.org/np/RA6jJzoyjLdG8Ze6TjRt2rtziwdjH1dHHhAGVkvpH2KpM/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix ar: <http://publications.europa.eu/resource/authority/access-right/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  sub:checksum a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "ef7580b1d00e599c9ba086d6bc6d60ddac8f3119f015a55f6f8e6c6e65bfd58c" .
+  
+  sub:file dct:accessRights ar:PUBLIC;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    spdx:checksum sub:checksum;
+    dcat:accessURL <https://osf.io/92snx/>;
+    dcat:byteSize "2064433"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://osf.io/download/92snx/>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/pdf>;
+    fdof:materializes <https://w3id.org/np/RAnQSVXSxfY3fIdW4f25K_j4imftJ_ijyigLIvS907R8c/STAYAHEAD-Article1> .
+  
+  <https://w3id.org/np/RAnQSVXSxfY3fIdW4f25K_j4imftJ_ijyigLIvS907R8c/STAYAHEAD-Article1>
+    a <https://w3id.org/fair/ff/terms/article>;
+    dct:contributor orcid:0000-0001-8888-635X;
+    dct:creator orcid:0009-0004-2188-0817;
+    dct:description "Structure-Based Prediction of SARS-CoV-2 Variant Properties Using Machine Learning on Mutational Neighborhoods"@en;
+    dct:isPartOf <https://w3id.org/np/RAFPOe4OIl_urs-U_7-FostjzcUo8ra6LasfSvGplOvto/StayAhead-Project>;
+    rdfs:label "STAYAHEAD research article"@en .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-03T15:19:13.489+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:describes <https://w3id.org/np/RAnQSVXSxfY3fIdW4f25K_j4imftJ_ijyigLIvS907R8c/STAYAHEAD-Article1>;
+    npx:hasNanopubType npfdo:FDORecord;
+    prov:wasRevisionOf <https://w3id.org/np/RAnQSVXSxfY3fIdW4f25K_j4imftJ_ijyigLIvS907R8c>;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5";
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "RZoaie0CKUfdNR2RzhPW+jqGdX5HwxcEN5lkrsOyDs6PSbjl03dGehdgw1UoVBK5oO0n+t20EWBicIDc3KArbqsWI9+b0wupjeGBd9uo07D/zxRS+ne8mrzqYZeXh39rOWWm50tsv1o9lF++2s4Ftfdwb+1CJ9B++ZASwzBN/QM=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

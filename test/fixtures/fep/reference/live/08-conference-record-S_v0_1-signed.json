@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/08-conference-record-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAl_8m66xGoG3VHOiYbtJo2IF7CLJY00LKXKemn8M9Iu4",
+ "referents": [
+  "https://w3id.org/np/RAwBRuyJaw0ogGwUTxl8woy3nHPcFvDGCXBUXSQJfhZVc/conference"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

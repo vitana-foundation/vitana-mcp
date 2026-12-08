@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/36-signed.trig",
+ "nanopub": "https://w3id.org/np/RAEz9UbqLY89iJyQRgfkeqfNzGcL8yqJO7bYElyJ0A5j0",
+ "referents": [
+  "https://w3id.org/np/RAEz9UbqLY89iJyQRgfkeqfNzGcL8yqJO7bYElyJ0A5j0/repository"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

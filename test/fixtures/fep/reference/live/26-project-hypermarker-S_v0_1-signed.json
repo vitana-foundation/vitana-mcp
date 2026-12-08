@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/26-project-hypermarker-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAtlciiJTf49hTdUS0FZF1uQ4RaiBfasubL8Ngr1e3hqM",
+ "referents": [
+  "https://w3id.org/np/RAhhJkJfQF31Lmo7ReoPTEKfVImYoouPZQ5_tmAUMomW8/Hypermarker-Project"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

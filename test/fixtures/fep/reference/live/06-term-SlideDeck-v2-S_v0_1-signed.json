@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/06-term-SlideDeck-v2-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAND_GwnRfQ7mFtr4fUspci3rYOsz58BPH-3CRqpSr76M",
+ "referents": [
+  "https://w3id.org/npfdo/terms/SlideDeck"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

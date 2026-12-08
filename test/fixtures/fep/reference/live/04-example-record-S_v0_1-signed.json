@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/04-example-record-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RA3QZ-UDvKHmdr0hx7g18l6qo_3hFO5ix091C4EUSZgTI",
+ "referents": [
+  "https://w3id.org/np/RAE8Y_jz4pP3qZrKg1_zdkD-KvuVraVyfgpTrmaCgnIFQ/conference"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

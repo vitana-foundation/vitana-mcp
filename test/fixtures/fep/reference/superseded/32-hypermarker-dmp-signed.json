@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/32-hypermarker-dmp-signed.trig",
+ "nanopub": "https://w3id.org/np/RAVv6P8-Lat4y8xliAZ3w3DsieLJkx18PY6rPhd4euaiQ",
+ "referents": [
+  "https://w3id.org/np/RACLycWm4_ns4UEtRse4uY3bPZGHBdW1fufvn7ivAlAf8/HYPERMARKER-DMP"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

@@ -1,0 +1,18 @@
+{
+ "record": "fixtures/superseded/R1-claim-X121_v0_2-signed.trig",
+ "nanopub": "https://w3id.org/np/RAJiZM5NZX2qv8lyJ4DjV0IL1D0ickBKzV7ldDfFmu2QE",
+ "referents": [
+  "https://w3id.org/np/RAJiZM5NZX2qv8lyJ4DjV0IL1D0ickBKzV7ldDfFmu2QE/X121"
+ ],
+ "verdict": "conformant",
+ "findings": [
+  {
+   "graph": "assertion",
+   "severity": "Warning",
+   "focus": "https://w3id.org/np/RAJiZM5NZX2qv8lyJ4DjV0IL1D0ickBKzV7ldDfFmu2QE/register",
+   "path": "http://www.w3.org/ns/dcat#downloadURL",
+   "message": "\u00a73.5: a checksum without a dcat:downloadURL is unverifiable.",
+   "shape": "nfb1486f249764649bb1eb1f78a2ce957b13"
+  }
+ ]
+}

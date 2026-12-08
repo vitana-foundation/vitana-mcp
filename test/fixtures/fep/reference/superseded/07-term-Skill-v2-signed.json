@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/07-term-Skill-v2-signed.trig",
+ "nanopub": "https://w3id.org/np/RATvgMiFNNW1FHeWIDQNQS8Pj2rfU95o592p4YwtiCl5g",
+ "referents": [
+  "https://w3id.org/npfdo/terms/Skill"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

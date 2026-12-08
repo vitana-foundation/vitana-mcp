@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/R5a-faithfulness-claude_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I",
+ "referents": [
+  "https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/FC-claude"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

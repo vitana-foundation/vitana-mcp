@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/25-project-stayahead-signed.trig",
+ "nanopub": "https://w3id.org/np/RAaEF52dMxL-hbjyPrZ9DjpDPa-STGa_QmPwTLyA9WPPU",
+ "referents": [
+  "https://w3id.org/np/RAFPOe4OIl_urs-U_7-FostjzcUo8ra6LasfSvGplOvto/StayAhead-Project"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/33-hypermarker-methods1-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAs_KbIQfBK99yifwrN0C9lybPTMNcuLIz853IyPHD1Iw",
+ "referents": [
+  "https://w3id.org/np/RAnMhoLfY62A-HgMqw5fbkjTBM5nDP765bUGRGJGNy_dw/HYPERMARKER-Methods1"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

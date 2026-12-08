@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/20-grant-stayahead-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAY1bI3vVE2ZTj5gat275oZd97uBgIxMwkFB_wzvo4Vzw",
+ "referents": [
+  "https://w3id.org/np/RAm3CS1M27WCfjNRHgSjDIUWx5_sU6gVbhio9spWbWNJw/grant"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

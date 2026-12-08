@@ -1,0 +1,74 @@
+# AUTHOR: Erik Schultes (ORCID: 0000-0001-8888-635X)
+# SESSION: Making MAC FAIR/Dec 9 webinar preparations (2)
+# DATE: 2026-12-04
+# URL: https://claude.ai/chat/ef2a24c1-263e-404e-b2bd-c0af0eca87cd
+# CREATED_AT: P01/R01 (v0.2 at P06/R06: moved to the MAC Space namespace; v0.3 at P18/R18: moved to the lmac prefix
+#   chosen by MAC, register D-07; rules unchanged)
+# DESCRIPTION: MAC access profile (R-61), draft v0.3, proposed for MAC; a community standard only once MAC adopts it
+#   (a MAC steward signs the shape record and MAC records cite it with dct:conformsTo). A profile of the np-FDO root shape (core §5.4: a profile adds
+#   constraints and never relaxes the core). It makes the A1.2 status mandatory on every materialisation of a MAC
+#   record and the procedure mandatory on every restricted one:
+#     MAC-1  every materialisation carries exactly one dct:accessRights, from the EU Publications Office access-right
+#            table as listed in core §5.4 (PUBLIC, RESTRICTED, NON_PUBLIC);
+#     MAC-2  a materialisation whose dct:accessRights is RESTRICTED also carries dcat:accessService;
+#     MAC-3  dcat:accessService and odrl:hasPolicy, where present, are IRIs (references to objects, core §5.4).
+#   odrl:hasPolicy is optional until the access exchange (decision "B now, A after FAIR Math", 3 December 2026).
+#   Run together with root.ttl: npfdo_validate.py <record.trig> root.ttl mac-access.ttl. Both shapes target materialisation
+#   nodes directly (subjects of fdof:materializes); a record with no materialisation is unconstrained by this shape.
+#   Core SHACL only (no SHACL-AF), so that any SHACL engine can run it. Every rule is a named shape, so that each
+#   finding's sh:sourceShape is an IRI under https://w3id.org/lmac/shapes/access#.
+#   v0.3 changes only IRIs: the shape lives under https://w3id.org/lmac/, a w3id prefix requested and maintained by MAC
+#   (decision of 4 December 2026), not under the Knowledge Pixels-routed Space namespace (v0.2) or npfdo (v0.1).
+#   The Turtle prefix is macsh:, so that mac: remains free for the MAC ontology.
+# STATUS: draft v0.3; not published. Its shape record follows with the shape-record round (register D-01), co-signed by a MAC steward.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix odrl:   <http://www.w3.org/ns/odrl/2/> .
+@prefix fdof:   <https://w3id.org/fdof/ontology#> .
+@prefix access: <http://publications.europa.eu/resource/authority/access-right/> .
+@prefix macsh:  <https://w3id.org/lmac/shapes/access#> .
+
+<https://w3id.org/lmac/shapes/access> a sh:NodeShape ;
+    rdfs:label "MAC access profile (proposed)"@en ;
+    rdfs:comment "Profile of the np-FDO root shape proposed for records of the Metabolomics and Analytics Centre (MAC, LACDR, Leiden University): every materialisation states its access status from the EU access-right table, and every restricted materialisation names the service at which access is requested (core v0.1 §5.4, the A1.2 profile). Validate together with the root shape; this shape adds constraints and relaxes none."@en ;
+    dct:requires <https://w3id.org/npfdo/shapes/root> ;
+    dct:hasPart macsh:materialisation-access, macsh:MAC-2-restricted-procedure .
+
+# ---------------------------------------------------------------- MAC-1 and MAC-3; focus: each materialisation node
+macsh:materialisation-access a sh:NodeShape ;
+    rdfs:label "MAC: access status and access references on a materialisation"@en ;
+    sh:targetSubjectsOf fdof:materializes ;
+    sh:property macsh:MAC-1-access-status, macsh:MAC-3-service-reference, macsh:MAC-3-policy-reference .
+
+macsh:MAC-1-access-status a sh:PropertyShape ;
+    sh:name "MAC-1 Access status" ;
+    sh:path dct:accessRights ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( access:PUBLIC access:RESTRICTED access:NON_PUBLIC ) ;
+    sh:message "MAC-1 (MAC access profile): every materialisation carries exactly one dct:accessRights from the EU access-right table (PUBLIC, RESTRICTED, NON_PUBLIC)." .
+
+macsh:MAC-3-service-reference a sh:PropertyShape ;
+    sh:name "MAC-3 Procedure reference" ;
+    sh:path dcat:accessService ;
+    sh:nodeKind sh:IRI ;
+    sh:message "MAC-3 (MAC access profile): dcat:accessService refers to a service object by IRI." .
+
+macsh:MAC-3-policy-reference a sh:PropertyShape ;
+    sh:name "MAC-3 Policy reference" ;
+    sh:path odrl:hasPolicy ;
+    sh:nodeKind sh:IRI ;
+    sh:message "MAC-3 (MAC access profile): odrl:hasPolicy refers to a policy object by IRI." .
+
+# ---------------------------------------------------------------- MAC-2; focus: each materialisation node
+# "If the status is RESTRICTED then a service is named", written as (not RESTRICTED) or (has a service).
+macsh:MAC-2-restricted-procedure a sh:NodeShape ;
+    rdfs:label "MAC: a restricted materialisation names its access service"@en ;
+    sh:targetSubjectsOf fdof:materializes ;
+    sh:or (
+        [ sh:not [ sh:path dct:accessRights ; sh:hasValue access:RESTRICTED ] ]
+        [ sh:path dcat:accessService ; sh:minCount 1 ]
+    ) ;
+    sh:message "MAC-2 (MAC access profile): a RESTRICTED materialisation carries dcat:accessService (the service at which access is requested)." .

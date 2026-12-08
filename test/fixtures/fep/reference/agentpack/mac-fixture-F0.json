@@ -1,0 +1,18 @@
+{
+ "record": "fixtures/agentpack/mac-fixture-F0.trig",
+ "nanopub": "http://purl.org/nanopub/temp/npfdo-mac-fixture-F0/",
+ "referents": [
+  "http://purl.org/nanopub/temp/npfdo-mac-fixture-F0/referent"
+ ],
+ "verdict": "non-conformant",
+ "findings": [
+  {
+   "graph": "assertion",
+   "severity": "Violation",
+   "focus": "http://purl.org/nanopub/temp/npfdo-mac-fixture-F0/file",
+   "path": "http://purl.org/dc/terms/accessRights",
+   "message": "MAC-1 (MAC access profile): every materialisation carries exactly one dct:accessRights from the EU access-right table (PUBLIC, RESTRICTED, NON_PUBLIC).",
+   "shape": "https://w3id.org/lmac/shapes/access#MAC-1-access-status"
+  }
+ ]
+}
