@@ -57,6 +57,7 @@ on `/mcp`.
 | `PORT` | `3000` | Listen port |
 | `MCP_TOKEN` | unset | When set, `/mcp` requires `Authorization: Bearer <token>`. `/health` is always open |
 | `FEP_SPARQL_ENDPOINT` | `https://query.knowledgepixels.com/repo/full` | Nanopub Query endpoint for `fep_find_records` and supersession lookups |
+| `FEP_EXTRA_SCOPE` | unset | Further Trusty URIs (comma-separated) added to the search scope of `fep_find_records`, for records published after 7 December 2026 |
 | `FEP_RESOLVE_HOSTS` | `w3id.org,registry.petapico.org,registry.knowledgepixels.com,server.np.trustyuri.net,np.knowledgepixels.com` | Hosts `fep_resolve` may contact, redirects included |
 | `FEP_RESOLVE_MAX_BYTES`, `FEP_RESOLVE_TIMEOUT_MS`, `FEP_SPARQL_TIMEOUT_MS` | `1000000`, `15000`, `20000` | Size cap and timeouts |
 

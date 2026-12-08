@@ -53,6 +53,7 @@ export const SHAPES: Record<PinnedShape["id"], PinnedShape> = {
 };
 
 const NPB = "https://w3id.org/np/";
+const TRUSTY_CODE_RE_LOCAL = /^RA[A-Za-z0-9_-]{43}$/;
 const tu = (code: string) => NPB + code;
 
 /** The 17 MAC records: live successors and superseded originals (roundS-signed.tsv, mac_records_manifest.tsv). */
@@ -98,7 +99,12 @@ export const LIVE_SCOPE: readonly string[] = [
   "RAplVVSRK3Ni7H8sw6pvRJ1GIHfH_bMdVPnvQg9oYamzE", "RAwWq_JGOKM3EkFwbZU1LARRrnTcUWl--kkpfyttFrxD8",
   "RANIhMKH6URwTGUC4p4c8CgwZojoXrgo-FcWCdAN_gzPI", "RAHkQnFJSe_F934KDFLX_xW9h-6v0EIOtyBUUytCYE7Mw",
   "RAgyh_gyrpGotSBPBPp6lQl8S4pWIhA6f87Og6e-DQoKU", "RA1l9sQnspNnrlR6Glr2cGVz2du-XOb95hfSpK-udIt_s",
-].map(tu);
+].map(tu).concat(
+  // Records published after 7 December (Demo 2 and 3, tool definitions): Trusty URIs, comma-separated, without code change.
+  (process.env.FEP_EXTRA_SCOPE ?? "").split(",").map((x) => x.trim()).filter(Boolean)
+    .map((x) => (x.startsWith("https://w3id.org/np/") ? x : tu(x)))
+    .filter((x) => TRUSTY_CODE_RE_LOCAL.test(x.slice("https://w3id.org/np/".length))),
+);
 
 /** Hosts fep_resolve may contact. Redirects to any other host are refused. */
 export const RESOLVE_ALLOWLIST: readonly string[] = (process.env.FEP_RESOLVE_HOSTS ??

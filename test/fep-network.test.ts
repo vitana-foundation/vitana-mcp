@@ -101,3 +101,12 @@ describe("fep_resolve", () => {
     expect(createHash("sha256").update(r.trig).digest("hex")).toBe(r.sha256);
   });
 });
+
+describe("FEP_EXTRA_SCOPE", () => {
+  test("well-formed Trusty URIs are appended to the scope, malformed ones dropped", async () => {
+    const proc = Bun.spawnSync(["bun", "-e",
+      `const c = await import("${import.meta.dir}/../src/fep/config.ts"); console.log(c.LIVE_SCOPE.length, c.LIVE_SCOPE.at(-1));`],
+      { env: { ...process.env, FEP_EXTRA_SCOPE: "RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM, not-a-uri" } });
+    expect(proc.stdout.toString().trim()).toBe("35 https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM");
+  });
+});
