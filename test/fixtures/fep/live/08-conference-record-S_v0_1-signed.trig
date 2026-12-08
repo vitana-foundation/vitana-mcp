@@ -1,0 +1,52 @@
+@prefix this: <https://w3id.org/np/RAl_8m66xGoG3VHOiYbtJo2IF7CLJY00LKXKemn8M9Iu4> .
+@prefix sub: <https://w3id.org/np/RAl_8m66xGoG3VHOiYbtJo2IF7CLJY00LKXKemn8M9Iu4/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  <https://w3id.org/np/RAwBRuyJaw0ogGwUTxl8woy3nHPcFvDGCXBUXSQJfhZVc/conference> a bibo:Conference;
+    dct:description "Industry Symposium on “AI in Life Sciences and Medicine”, 3rd edition, Bonn, 2026, announced by Fraunhofer SCAI. Event page: https://www.scai.fraunhofer.de/en/events/industry-symposium-ai-life-sciences-3.html"@en;
+    rdfs:label "Industry Symposium on “AI in Life Sciences and Medicine” – 3rd edition"@en;
+    skos:altLabel "Fraunhofer Industry Symposium"@en .
+}
+
+sub:provenance {
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM>,
+      <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T19:05:50.586+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces <https://w3id.org/np/RAwBRuyJaw0ogGwUTxl8woy3nHPcFvDGCXBUXSQJfhZVc/conference>;
+    npx:supersedes <https://w3id.org/np/RAwBRuyJaw0ogGwUTxl8woy3nHPcFvDGCXBUXSQJfhZVc>;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "WK+m4eU5U0Omheg7mthGDzzlHPMClMObDIsBU9d+h1f/j97Y3cCluCk85y2SBSJVt75/tOKCrItkfzioZnIIXvzRqrPJBbCYVrjE5zZhQOsGDks1N/WtU0c4z9wAJzredEX8GmAB6ySdNhq/vy7QpX5e7/6ay0AjkvARl/TlMdU=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/R3-lean-4.15.0_v0_2-signed.trig",
+ "nanopub": "https://w3id.org/np/RAviw0zMX_9gR9V3ftSPFzgSXO5oGfXNIlrY8M0XaS-gU",
+ "referents": [
+  "https://w3id.org/np/RAviw0zMX_9gR9V3ftSPFzgSXO5oGfXNIlrY8M0XaS-gU/Lean-4-15-0"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

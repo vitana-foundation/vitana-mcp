@@ -1,0 +1,75 @@
+@prefix this: <https://w3id.org/np/RAND_GwnRfQ7mFtr4fUspci3rYOsz58BPH-3CRqpSr76M> .
+@prefix sub: <https://w3id.org/np/RAND_GwnRfQ7mFtr4fUspci3rYOsz58BPH-3CRqpSr76M/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  npfdo:SlideDeck a owl:Class;
+    rdfs:isDefinedBy npfdo:;
+    rdfs:label "Slide deck"@en;
+    rdfs:seeAlso bibo:Conference, bibo:Slide;
+    skos:altLabel "presentation slides"@en, "slide set"@en;
+    skos:closeMatch bibo:Slideshow;
+    skos:definition "A set of presentation slides authored as one document, typically for delivery at an event, and realised as one or more files."@en;
+    skos:example "FAIR-Ready AI: Inverting AI, presented at the Bonn 2026 meeting."@en;
+    skos:scopeNote "The document, not the act of presenting it and not the event. The file is the deck's materialisation, not the deck. Distinguished from bibo:Slideshow, which names a presentation of a series of slides; this term names the artefact and carries extension slots."@en;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Co-Creation"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5" .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    rdfs:label "np-FDO record minting, npfdo Chat D, Claude Code 2.1.283"@en;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM>,
+      <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T19:05:42.868+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces npfdo:SlideDeck;
+    npx:supersedes <https://w3id.org/np/RAMYZAjX-E2HEj_3a9OgssY_l4xotscCfs76Ee1TedVmI>;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5";
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "fQ3Vv/vIWtzUnmDN92K9vZ8Dyg0MrX5RqtJYb0YH527Z1aJ7bgrGqW2inP/7xEmbBFf6SLxay6SnvGLoA2KRP5vW1xG7GbV7Zc2g+QjkGx2dTF7hFTmj+OAlq+3fwF2gp2x2RAnlpUVokkGw48tWK9l2IVLvlevc8xtFqD/R9Z8=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

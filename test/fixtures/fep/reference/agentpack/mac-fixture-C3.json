@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/agentpack/mac-fixture-C3.trig",
+ "nanopub": "http://purl.org/nanopub/temp/npfdo-mac-fixture-C3/",
+ "referents": [
+  "http://purl.org/nanopub/temp/npfdo-mac-fixture-C3/referent"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

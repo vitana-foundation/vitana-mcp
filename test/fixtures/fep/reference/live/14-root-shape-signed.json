@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/14-root-shape-signed.trig",
+ "nanopub": "https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM",
+ "referents": [
+  "https://w3id.org/npfdo/shapes/root"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

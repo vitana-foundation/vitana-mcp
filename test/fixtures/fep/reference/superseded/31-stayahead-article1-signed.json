@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/31-stayahead-article1-signed.trig",
+ "nanopub": "https://w3id.org/np/RA6jJzoyjLdG8Ze6TjRt2rtziwdjH1dHHhAGVkvpH2KpM",
+ "referents": [
+  "https://w3id.org/np/RAnQSVXSxfY3fIdW4f25K_j4imftJ_ijyigLIvS907R8c/STAYAHEAD-Article1"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

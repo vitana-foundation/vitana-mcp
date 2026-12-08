@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/R5b-faithfulness-gpt_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAusBGiHoW64_hkkwbCYF8wps_U_eo-0okvGJWPqeKj5M",
+ "referents": [
+  "https://w3id.org/np/RAusBGiHoW64_hkkwbCYF8wps_U_eo-0okvGJWPqeKj5M/FC-gpt"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

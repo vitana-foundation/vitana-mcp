@@ -1,0 +1,91 @@
+@prefix this: <https://w3id.org/np/RAD5tpj9INuAKvEAQB-MM3be4TSK9rhEWkIEH_Ozt08uE> .
+@prefix sub: <https://w3id.org/np/RAD5tpj9INuAKvEAQB-MM3be4TSK9rhEWkIEH_Ozt08uE/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/checksum> a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "830bd6f64acdb3b5d1f8bae4bed2bebb41d6da1c03e3221c0507589d5b79db76" .
+  
+  <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/file> dct:accessRights
+      <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dct:issued "2026-12-03"^^xsd:date;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>, <https://www.apache.org/licenses/LICENSE-2.0>;
+    spdx:checksum <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/checksum>;
+    dcat:accessURL <https://github.com/easchultes/npfdo-skills/releases/tag/v0.1.1>;
+    dcat:byteSize "26794"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://github.com/easchultes/npfdo-skills/releases/download/v0.1.1/npfdo-mint-0.1.1.zip>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/zip>;
+    fdof:materializes <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/skill> .
+  
+  <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/skill> a npfdo:Skill;
+    dct:conformsTo <https://w3id.org/npfdo/spec/core>;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:description "npfdo-mint is an agent skill that prepares np-FDO records, the nanopublications that serve as metadata records of FAIR Digital Objects under the np-FDO core specification v0.1, up to a signed and verified file, and leaves publication to a human through a gated script. Version 0.1.1 was accepted against its own acceptance list (static tests S1 to S8, online tests O1 to O6) and requires the Knowledge Pixels nanopub skill at commit 60203d8 or later and nanopub-java 1.98.1 or later. Code under Apache 2.0, documentation under CC BY 4.0."@en;
+    dct:references <https://github.com/easchultes/npfdo-skills/blob/v0.1.1/acceptance/ACCEPTANCE_v0_1_1.md>;
+    dct:replaces <https://w3id.org/np/RACO5VQyaDSUgzTuGmgdUTh6lklXKBMYo6rnPuxadRZUI/skill>;
+    dct:requires <https://github.com/anthropics/claude-code>, <https://github.com/knowledgepixels/nanopub-skill>,
+      <https://repo1.maven.org/maven2/org/nanopub/nanopub/>;
+    dct:source <https://github.com/easchultes/npfdo-skills>;
+    rdfs:label "npfdo-mint, the np-FDO minting skill, version 0.1.1"@en;
+    dcat:version "0.1.1";
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Co-Creation"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5" .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM>,
+      <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T19:06:05.620+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/skill>;
+    npx:supersedes <https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y>;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5";
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "QSf/yWyGh8DEkC16GPeMlpC+6KVSEFq1qjYXjVWTp8OhThJUFOf7wlqCSDqfCR474grT3jGfkBno84Iop689aW629wM5fS9+emlTR0dmWN93w64kc0GjW4vbhJTVOetpiumhsBc+nYeMqsaFWjPwwQLWN7Is8BCcGZg/aZST+3s=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

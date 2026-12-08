@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/R2-formal-statement-sum_rule_v0_3-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAwWq_JGOKM3EkFwbZU1LARRrnTcUWl--kkpfyttFrxD8",
+ "referents": [
+  "https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/sum_rule"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

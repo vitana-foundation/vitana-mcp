@@ -1,0 +1,18 @@
+{
+ "record": "fixtures/agentpack/mac-fixture-N1.trig",
+ "nanopub": "http://purl.org/nanopub/temp/npfdo-mac-fixture-N1/",
+ "referents": [
+  "http://purl.org/nanopub/temp/npfdo-mac-fixture-N1/referent"
+ ],
+ "verdict": "non-conformant",
+ "findings": [
+  {
+   "graph": "assertion",
+   "severity": "Violation",
+   "focus": "http://purl.org/nanopub/temp/npfdo-mac-fixture-N1/file",
+   "path": "None",
+   "message": "MAC-2 (MAC access profile): a RESTRICTED materialisation carries dcat:accessService (the service at which access is requested).",
+   "shape": "https://w3id.org/lmac/shapes/access#MAC-2-restricted-procedure"
+  }
+ ]
+}

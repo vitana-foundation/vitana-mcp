@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/11-slidedeck-FAIR-Ready-AI-v0.2-signed.trig",
+ "nanopub": "https://w3id.org/np/RA1Ull3Z7SzOE0H1RJGw3jY9rlvdMKjYfLl815pArjCsU",
+ "referents": [
+  "https://w3id.org/np/RA1Ull3Z7SzOE0H1RJGw3jY9rlvdMKjYfLl815pArjCsU/referent"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/09-deck-FAIR-Ready-AI-v1.0-signed.trig",
+ "nanopub": "https://w3id.org/np/RA3oaWWB1i3QAUXo9tcZk17eb6xvrUhtbuzEI9xZn_-24",
+ "referents": [
+  "https://w3id.org/np/RA3oaWWB1i3QAUXo9tcZk17eb6xvrUhtbuzEI9xZn_-24/deck"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

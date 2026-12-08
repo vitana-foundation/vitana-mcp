@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/22-programme-horizon-2-1-5-signed.trig",
+ "nanopub": "https://w3id.org/np/RAYIDlHELNKqfwdMZ8IJYaluNbWIWDTneyWrbZ7ErrUx8",
+ "referents": [
+  "https://w3id.org/np/RA3xtTinqm5M7-9mwqXZkU9Ngr8_0gPzBrzKWS_JY0uYg/HORIZON.2.1.5-Programme"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

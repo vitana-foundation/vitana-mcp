@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/23-programme-ppp-allowance-signed.trig",
+ "nanopub": "https://w3id.org/np/RAibx8iC6Df4QYq4Cm8OT4d65LvZ_aicvn6g4RfwAZHEg",
+ "referents": [
+  "https://w3id.org/np/RAof6kN_keiB675cM6GwHmqqlX47ekF-yZ5jKowZsvzSE/PPP\u2011Allowance-Programme"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

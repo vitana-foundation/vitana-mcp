@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/18-skill-npfdo-mint-v0_1_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y",
+ "referents": [
+  "https://w3id.org/np/RAoSTlG2Kh6vfDHEnz4rJ-_IT0TmzqRilwhQqCDEpl98Y/skill"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

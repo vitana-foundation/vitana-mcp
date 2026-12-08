@@ -1,0 +1,64 @@
+@prefix this: <https://w3id.org/np/RAm3CS1M27WCfjNRHgSjDIUWx5_sU6gVbhio9spWbWNJw> .
+@prefix sub: <https://w3id.org/np/RAm3CS1M27WCfjNRHgSjDIUWx5_sU6gVbhio9spWbWNJw/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  sub:grant a frapo:Grant;
+    frapo:hasGrantNumber "LSHM22038-H026";
+    frapo:isAwardedBy <https://ror.org/056cwr036>;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:description "Grant LSHM22038-H026 under Health~Holland's public-private partnership subsidy (PPP-Allowance) for the project StayAhead (source: the legacy MAC project record). This record is issued by the Metabolomics and Analytics Centre (MAC), Leiden, not by the funder."@en;
+    dct:isPartOf <https://w3id.org/np/RAof6kN_keiB675cM6GwHmqqlX47ekF-yZ5jKowZsvzSE/PPP‑Allowance-Programme>;
+    rdfs:label "Health~Holland PPP-Allowance grant LSHM22038-H026 (StayAhead)"@en .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-03T15:13:55.055+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces sub:grant;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude";
+    faia_ont:systemVersion "claude-opus-5-5";
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "MDdXqs1LgL8AzGQ6S49Rja4zbn+ckHPo/rTZKOL8YqjBZcdMKwaCf2lCWSfeh1jsCE4PH9A7Ggtw4EKRQUFMGrvioWbKw6et0Vc3Th8HDzk0r0RpI8xNhWtsvasp6JTPcuyi4vWpogk9eqxs/qQLoRao0CFpQ73N4MY2+aQPbvk=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

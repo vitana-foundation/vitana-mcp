@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/05-term-FDORecord-v2-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAXp4KRYlgPpDldiDy4pMgT1XOwkarRi_kP3V60LY1LSo",
+ "referents": [
+  "https://w3id.org/npfdo/terms/FDORecord"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

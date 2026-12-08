@@ -1,0 +1,111 @@
+@prefix this: <https://w3id.org/np/RAusBGiHoW64_hkkwbCYF8wps_U_eo-0okvGJWPqeKj5M> .
+@prefix sub: <https://w3id.org/np/RAusBGiHoW64_hkkwbCYF8wps_U_eo-0okvGJWPqeKj5M/> .
+@prefix schema: <https://schema.org/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rrec: <https://w3id.org/reasoning-records/terms/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  sub:FC-gpt a rrec:Check, rrec:FaithfulnessCheck;
+    dct:date "2026-12-06"^^xsd:date;
+    dct:description "Assessment, not attestation; not checked by a person. Blind: the assessor received only the two files used below, without sight of any other assessment. Reply relayed verbatim by the author, 6 December 2026, about 23:00 CET. The assessment also states equivalence by logical implication, a basis not recorded here because both statements are proved. Certified scope as read from its §4(b): a direct Lean invocation yields only integer non-negativity."@en;
+    rdfs:label "Faithfulness assessment of sum_rule against claim X121, by GPT-6.2 Astra Max"@en;
+    earl:mode earl:automatic;
+    prov:used <https://w3id.org/np/RAJiZM5NZX2qv8lyJ4DjV0IL1D0ickBKzV7ldDfFmu2QE/X121-file>,
+      <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/SumRule-file>;
+    prov:wasAssociatedWith orcid:0000-0001-8888-635X;
+    schema:subjectOf sub:assessment-text;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Analysis"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AIG"^^xsd:anyURI;
+    faia_ont:systemAttribution "GPT-6.2 Astra Max";
+    rrec:certifiedScope rrec:doesNotAssertClaim;
+    rrec:componentVerdict rrec:incomparable;
+    rrec:difference sub:d1, sub:d2, sub:d3, sub:d4;
+    rrec:performedBy sub:gpt-6-2-astra-max .
+  
+  sub:assessment-file dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    spdx:checksum sub:assessment-file-checksum;
+    dcat:accessURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/faithfulness_assessment_gpt-6.2-astra-max_2026-12-06.md>;
+    dcat:byteSize "9118"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/faithfulness_assessment_gpt-6.2-astra-max_2026-12-06.md>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/markdown>;
+    fdof:materializes sub:assessment-text .
+  
+  sub:assessment-file-checksum a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "a02e91518113d5a038adae398c93c6d555a5caa826aad2a7598db3fe25e46457" .
+  
+  sub:assessment-text a schema:CreativeWork;
+    rdfs:label "Faithfulness assessment of sum_rule against X121 (GPT-6.2 Astra Max, 6 December 2026)"@en .
+  
+  sub:d1 rdfs:comment "Domain: state values and weights in an ordered field K in X121 (the entry's stated formal target), Int in sum_rule; the assessment lists the two restrictions separately."@en;
+    rrec:aspect rrec:domain;
+    rrec:change rrec:restricted .
+  
+  sub:d2 rdfs:comment "Hypothesis on f: strictly increasing in X121, non-decreasing in sum_rule."@en;
+    rrec:aspect rrec:hypothesis;
+    rrec:change rrec:weakened .
+  
+  sub:d3 rdfs:comment "Hypothesis on u: non-constant in X121, absent in sum_rule."@en;
+    rrec:aspect rrec:hypothesis;
+    rrec:change rrec:dropped .
+  
+  sub:d4 rdfs:comment "Conclusion: > 0 in X121, 0 ≤ in sum_rule."@en;
+    rrec:aspect rrec:conclusion;
+    rrec:change rrec:weakened .
+  
+  sub:gpt-6-2-astra-max a prov:SoftwareAgent;
+    rdfs:comment "Name of the model selector, as reported by the author. The model's self-report: OpenAI Codex, based on GPT-6. No more specific version is available."@en;
+    rdfs:label "GPT-6.2 Astra Max";
+    schema:provider <https://openai.com> .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T13:17:36.979+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces sub:FC-gpt;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAQV2LjRzG8BQ8wXb6Kbyytc8vVAUeS4pFdoOkG2WA_yI/template>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RA5OrG1-PCAa3Z4kTLKTxq8lhgNAsopAtQM5h0-xj3MSA/template> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "ts3UCer6vmo0nlEq73nk3g5LsMFpZOEKKnWs4JU7V8rw//xXPUaS/2tIcRYBekQJle4uCN6C4YK1LrlkdhDkcOK73fMISYyOl/y99B3rgdKwxxWa0xamafIv4+v6FWQd/D4oyYZs7Ask4yTspPYIFxdfcwDLpA4mBPFtqmhGTJI=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/36-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAR9l9tTakb55b4bZZKIRh54uRBjA2y-VdoalPOXOUseY",
+ "referents": [
+  "https://w3id.org/np/RAEz9UbqLY89iJyQRgfkeqfNzGcL8yqJO7bYElyJ0A5j0/repository"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

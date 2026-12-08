@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/08-conference-record-signed.trig",
+ "nanopub": "https://w3id.org/np/RAwBRuyJaw0ogGwUTxl8woy3nHPcFvDGCXBUXSQJfhZVc",
+ "referents": [
+  "https://w3id.org/np/RAwBRuyJaw0ogGwUTxl8woy3nHPcFvDGCXBUXSQJfhZVc/conference"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

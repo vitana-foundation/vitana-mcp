@@ -1,0 +1,82 @@
+@prefix this: <https://w3id.org/np/RAwWq_JGOKM3EkFwbZU1LARRrnTcUWl--kkpfyttFrxD8> .
+@prefix sub: <https://w3id.org/np/RAwWq_JGOKM3EkFwbZU1LARRrnTcUWl--kkpfyttFrxD8/> .
+@prefix schema: <https://schema.org/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rrec: <https://w3id.org/reasoning-records/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fairmath: <https://w3id.org/fairmath/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/SumRule-file> dct:accessRights
+      <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dct:license <https://www.apache.org/licenses/LICENSE-2.0>;
+    spdx:checksum <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/SumRule-file-checksum>;
+    dcat:accessURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/SumRule.lean>;
+    dcat:byteSize "2968"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/SumRule.lean>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/plain>;
+    fdof:materializes <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/sum_rule> .
+  
+  <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/SumRule-file-checksum>
+    a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "438f67f287dbc371906f1c94f3fea39a95177755faf6136e67bc6c830b2fff96" .
+  
+  <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/sum_rule> a fairmath:FormalStatement;
+    dct:description "Theorem sum_rule in SumRule.lean, plain Lean 4 without Mathlib: for f : Int → Int non-decreasing and a list of integers summing to zero, 0 ≤ the sum of a * f a over the list. The file holds the statement, its definitions and its proof. The AI model that wrote the Lean text was not recovered."@en;
+    rdfs:label "Formal statement sum_rule (Lean 4)"@en;
+    schema:name "sum_rule";
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Transformation"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AIG"^^xsd:anyURI;
+    rrec:formalises <https://w3id.org/np/RAJiZM5NZX2qv8lyJ4DjV0IL1D0ickBKzV7ldDfFmu2QE/X121> .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM>,
+      <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T19:07:16.981+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/sum_rule>;
+    npx:supersedes <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM>;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "1cNLOZMjC+bYlZhwuQO+P/hs3lXUM8DS9cgoZthhv+IGi84DOB7grsCKTa6NxC8UGwi36IYGc9Dk7AcuEybq1ls06OQdeL5H8dvyOLKfRtdMz2HaADjtTp/MdvwMMDQ8bC6CvZVrIIXc+vzItlW41IlRLpm6SNDKoUnNWJhd+38=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/28-stayahead-dataset2-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAJRi9Njqfr59e7iKjoPvZ2uNlMkfs_CT5I5fS8Oyxi9M",
+ "referents": [
+  "https://w3id.org/np/RA9YxiABPRNy3rrJm20p1oanJchBcI22IPpSu36zj2MLs/STAYAHEAD-Dataset2"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

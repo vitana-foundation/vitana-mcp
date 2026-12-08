@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/21-call-tool-11-01-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAk8AYTSbBqyy-6WrNosL16vh3vkhJ82p7kysLOtfdXws",
+ "referents": [
+  "https://w3id.org/np/RANoZg482wOXmVt5IdP9UAsQPpV-EkerEtNZUOwEPvxys/call"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

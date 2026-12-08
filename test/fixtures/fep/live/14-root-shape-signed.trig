@@ -1,0 +1,75 @@
+@prefix this: <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM> .
+@prefix sub: <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  sub:root-ttl dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    spdx:checksum sub:root-ttl-checksum;
+    dcat:accessURL <https://raw.githubusercontent.com/easchultes/npfdo-skills/4b2a24b558635ce03ea28df7e98d6c8ab9117447/skills/npfdo-mint/reference/shapes/root.ttl>;
+    dcat:byteSize "7093"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://raw.githubusercontent.com/easchultes/npfdo-skills/4b2a24b558635ce03ea28df7e98d6c8ab9117447/skills/npfdo-mint/reference/shapes/root.ttl>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle>;
+    fdof:materializes <https://w3id.org/npfdo/shapes/root> .
+  
+  sub:root-ttl-checksum a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "f78fb6f2836603c2f173092a9bb810ec43e004bef2dec07601da2089d213739d" .
+  
+  <https://w3id.org/npfdo/shapes/root> a sh:NodeShape;
+    dct:description "The root FDO profile of np-FDO core v0.1, in the sense of the FDO Architecture Specification v1.0 (R-PROF-7): the SHACL rendering of core constraints C1 to C6 and M1, with the SHOULD-level rules of core section 3.5 at severity Warning. Every np-FDO record must comply with it, whether or not it links to it. Three graph-specific node shapes; the harness supplies the graph and the focus node (core section 6). C6 as clarified on 1 December 2026: exactly one dct:conformsTo value is a specification record; further values (FDO profiles) are permitted. The file's header comment predates this record."@en;
+    rdfs:label "np-FDO root shape (root FDO profile)"@en;
+    prov:wasDerivedFrom <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Transformation"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AIG"^^xsd:anyURI .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo this:, <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T18:39:20.440+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces <https://w3id.org/npfdo/shapes/root>;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "ewe0olEmuzOgXMwSmIXnBZxT4LzO267DWmkBO7HQFfnENcLU+BRJ6z4Qjkt0dZ6cfkVOvOO7B3hC9LIVBv8Q4vC3mQdV0OdcQi/uhlfHOhuSm1Xy4++S35rpvDt/ajGrhmTX8IcAChEq4e82Kr2BJGh4aT+oEibWolll6RgE+d8=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

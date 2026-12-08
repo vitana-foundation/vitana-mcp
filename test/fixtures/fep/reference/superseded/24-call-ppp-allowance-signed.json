@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/24-call-ppp-allowance-signed.trig",
+ "nanopub": "https://w3id.org/np/RAzS5L9W8y0xe4q0bAsbNTAzV-kPIbHnn1oo-156bTPBI",
+ "referents": [
+  "https://w3id.org/np/RArJ3YwHg1LtlbDkHmz3I1BTrJeSuohfsJy4pfmCFnN7w/PPP\u2011Allowance-Call"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

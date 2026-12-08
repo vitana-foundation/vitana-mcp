@@ -1,0 +1,125 @@
+@prefix this: <https://w3id.org/np/RAgyh_gyrpGotSBPBPp6lQl8S4pWIhA6f87Og6e-DQoKU> .
+@prefix sub: <https://w3id.org/np/RAgyh_gyrpGotSBPBPp6lQl8S4pWIhA6f87Og6e-DQoKU/> .
+@prefix schema: <https://schema.org/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rrec: <https://w3id.org/reasoning-records/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/FC-claude> a rrec:Check,
+      rrec:FaithfulnessCheck;
+    dct:date "2026-12-07"^^xsd:date;
+    dct:description "Assessment, not attestation; not checked by a person. Inputs: full context (source document, case file, earlier verdicts). Version 0.2 (7 December 2026) corrects version 0.1 (6 December) after comparison with a blind assessment by GPT-6.2 Astra Max: the verdict by logical implication is withdrawn for statements that are both proved."@en;
+    rdfs:label "Faithfulness assessment of sum_rule against claim X121, by Claude Opus 5.5"@en;
+    earl:mode earl:automatic;
+    prov:used <https://w3id.org/np/RAJiZM5NZX2qv8lyJ4DjV0IL1D0ickBKzV7ldDfFmu2QE/X121>,
+      <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/sum_rule>;
+    prov:wasAssociatedWith orcid:0000-0001-8888-635X;
+    schema:subjectOf <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/assessment-text>;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Analysis"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AIG"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5";
+    rrec:certifiedScope rrec:doesNotAssertClaim;
+    rrec:componentVerdict rrec:incomparable;
+    rrec:difference <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d1>,
+      <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d2>, <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d3>,
+      <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d4>;
+    rrec:performedBy <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/claude-opus-5-5> .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/assessment-file>
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    spdx:checksum <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/assessment-file-checksum>;
+    dcat:accessURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/faithfulness_assessment_claude-opus-5-5_v0_2.md>;
+    dcat:byteSize "5349"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/faithfulness_assessment_claude-opus-5-5_v0_2.md>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/markdown>;
+    fdof:materializes <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/assessment-text> .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/assessment-file-checksum>
+    a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "c81f76cd1cca22e25ba2bf3847467d09b43651466b21955bcf08c3192b6531f3" .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/assessment-text>
+    a schema:CreativeWork;
+    rdfs:label "Faithfulness assessment: sum_rule against X121 (Claude Opus 5.5, v0.2)"@en .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/claude-opus-5-5>
+    a prov:SoftwareAgent;
+    rdfs:label "Claude Opus 5.5";
+    schema:provider <https://www.anthropic.com>;
+    schema:softwareVersion "claude-opus-5-5" .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d1> rdfs:comment
+      "Domain: u and f real-valued in X121 (an ordered field, the entry's stated formal target), Int in sum_rule."@en;
+    rrec:aspect rrec:domain;
+    rrec:change rrec:restricted .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d2> rdfs:comment
+      "Hypothesis on f: strictly increasing in X121, non-decreasing in sum_rule."@en;
+    rrec:aspect rrec:hypothesis;
+    rrec:change rrec:weakened .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d3> rdfs:comment
+      "Hypothesis on u: non-constant in X121, absent in sum_rule."@en;
+    rrec:aspect rrec:hypothesis;
+    rrec:change rrec:dropped .
+  
+  <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/d4> rdfs:comment
+      "Conclusion: > 0 in X121, 0 ≤ in sum_rule."@en;
+    rrec:aspect rrec:conclusion;
+    rrec:change rrec:weakened .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAIM_wkbf71re7T6KNmwIDrIiqcHdLN2PUDJHhl81aLIM>,
+      <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T19:07:28.273+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I/FC-claude>;
+    npx:supersedes <https://w3id.org/np/RAa6XtwrUU0QHzXm-IwS9Q-ANB3QZCh-GApzoflDsGD5I>;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAOPLWTxtBavI6S8iMvddCex19HF1R5EkeBt47d01jtEQ/templateVersion>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAgrDEaUDGjd50jlW-RIobpyA4Ifn7_FYI8zTJDFSFm68/templateVersion> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "TWbn97GLPahN2vmxdoe21zAXeHglqEH5uRyfCHgB65dZSbVzaKJo8NsUdfb82H9SoY4qkTrpclrJpq0XyzsgeEA80WTSSOh/KfkWzcmGQo4bE9X3Tr85rOZHx8veam5kVCSIqZlYo0vXa4KV+dPJsaK7O05O0ZKCGHp3cAAgPnU=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}

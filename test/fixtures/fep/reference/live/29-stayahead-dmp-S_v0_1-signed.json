@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/live/29-stayahead-dmp-S_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RA7d6PDpiFiH_gs5cbT9nH2exrT0CFK2EOs0_xXAYH9P0",
+ "referents": [
+  "https://w3id.org/np/RAU1Mo98h2lw3zWADMKx8V7Q03uQNyu2mkTJkRjRQQUOE/STAYAHEAD-DMP"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

@@ -1,0 +1,26 @@
+{
+ "record": "fixtures/superseded/R4-kernel-check-CR-4_v0_1-signed.trig",
+ "nanopub": "https://w3id.org/np/RA7AnEeqD9GSDBnEBIIY9MG6cigNZjDcPqzq47KT1N3Co",
+ "referents": [
+  "https://w3id.org/np/RA7AnEeqD9GSDBnEBIIY9MG6cigNZjDcPqzq47KT1N3Co/CR-4"
+ ],
+ "verdict": "conformant",
+ "findings": [
+  {
+   "graph": "assertion",
+   "severity": "Warning",
+   "focus": "https://w3id.org/np/RA7AnEeqD9GSDBnEBIIY9MG6cigNZjDcPqzq47KT1N3Co/libleanshared",
+   "path": "http://www.w3.org/ns/dcat#downloadURL",
+   "message": "\u00a73.5: a checksum without a dcat:downloadURL is unverifiable.",
+   "shape": "nc9df9050aad04db5b0aadea89cd1021bb13"
+  },
+  {
+   "graph": "assertion",
+   "severity": "Warning",
+   "focus": "https://w3id.org/np/RA7AnEeqD9GSDBnEBIIY9MG6cigNZjDcPqzq47KT1N3Co/bin-lean",
+   "path": "http://www.w3.org/ns/dcat#downloadURL",
+   "message": "\u00a73.5: a checksum without a dcat:downloadURL is unverifiable.",
+   "shape": "nc9df9050aad04db5b0aadea89cd1021bb13"
+  }
+ ]
+}

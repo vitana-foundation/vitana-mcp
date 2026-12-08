@@ -1,0 +1,9 @@
+{
+ "record": "fixtures/superseded/30-stayahead-methods1-signed.trig",
+ "nanopub": "https://w3id.org/np/RAxf3mkWuOlR3uXCLKkWJqwyQ_-Kns8mkXAVV8IGAr5CI",
+ "referents": [
+  "https://w3id.org/np/RAjVt8HI8gn9WJwSVIeRRfyVLixF0yKx258RRDM1S2sKI/STAYAHEAD-Methods1"
+ ],
+ "verdict": "conformant",
+ "findings": []
+}

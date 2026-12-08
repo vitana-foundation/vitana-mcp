@@ -1,0 +1,121 @@
+@prefix this: <https://w3id.org/np/RA7AnEeqD9GSDBnEBIIY9MG6cigNZjDcPqzq47KT1N3Co> .
+@prefix sub: <https://w3id.org/np/RA7AnEeqD9GSDBnEBIIY9MG6cigNZjDcPqzq47KT1N3Co/> .
+@prefix schema: <https://schema.org/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix orcid: <https://orcid.org/> .
+@prefix rrec: <https://w3id.org/reasoning-records/terms/> .
+@prefix npfdo: <https://w3id.org/npfdo/terms/> .
+@prefix faia_ont: <https://w3id.org/faia-framework/faia_ont/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fairmath: <https://w3id.org/fairmath/terms/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix fdof: <https://w3id.org/fdof/ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  sub:CR-4 a fairmath:KernelCheck, rrec:Check;
+    dct:description "Re-check of sum_rule by the Lean 4.15.0 kernel (command: lean SumRule.lean), with toolchain bytes extracted from a tarball identical to that of the second check (CR-2): artefact depth against CR-2, commit depth at most against CR-1. Environment class: Claude workspace (Anthropic cloud container), Linux x86_64, Ubuntu 24.04.5 LTS; the same class as CR-2 and CR-3, so this is not an independent rerun. Output: 'sum_rule' depends on axioms: [propext, Quot.sound]."@en;
+    rdfs:label "Kernel check CR-4 of sum_rule with Lean 4.15.0, 6 December 2026"@en;
+    earl:mode earl:automatic;
+    prov:endedAtTime "2026-12-06T20:11:22.821Z"^^xsd:dateTime;
+    prov:generated sub:CR-4-result;
+    prov:startedAtTime "2026-12-06T20:11:22.483Z"^^xsd:dateTime;
+    prov:used sub:bin-lean, sub:libleanshared, <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/SumRule-file>,
+      <https://w3id.org/np/RAgoARNJVT-3HihC7fpxmyIr7FBmBT1q0Qgu-EAG1vaUM/sum_rule>;
+    prov:wasAssociatedWith orcid:0000-0001-8888-635X;
+    schema:actionStatus schema:CompletedActionStatus;
+    schema:subjectOf sub:CR-4-report;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Analysis"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AIG"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5";
+    fairmath:usedAxiom "Quot.sound", "propext";
+    rrec:exitCode "0"^^xsd:integer;
+    rrec:operatedBy sub:claude-opus-5-5;
+    rrec:performedBy <https://w3id.org/np/RAviw0zMX_9gR9V3ftSPFzgSXO5oGfXNIlrY8M0XaS-gU/Lean-4-15-0> .
+  
+  sub:CR-4-report a schema:Report;
+    rdfs:label "Run report of kernel check CR-4"@en .
+  
+  sub:CR-4-report-file dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    spdx:checksum sub:CR-4-report-file-checksum;
+    dcat:accessURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/CR-4_sumrule_recheck_2026-12-06.md>;
+    dcat:byteSize "4303"^^xsd:nonNegativeInteger;
+    dcat:downloadURL <https://raw.githubusercontent.com/easchultes/fairmath/a6be2a81b148f4edccc62d348ed03d6a375b30ae/cases/sum-rule/CR-4_sumrule_recheck_2026-12-06.md>;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/markdown>;
+    fdof:materializes sub:CR-4-report .
+  
+  sub:CR-4-report-file-checksum a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "83adc20ffec4869d38e7b1357402e0f3ba3174c86d492a3c10b522f1acf5e9db" .
+  
+  sub:CR-4-result a earl:TestResult;
+    earl:outcome earl:passed .
+  
+  sub:bin-lean a prov:Entity;
+    dct:isPartOf <https://w3id.org/np/RAviw0zMX_9gR9V3ftSPFzgSXO5oGfXNIlrY8M0XaS-gU/Lean-tarball>;
+    spdx:checksum sub:bin-lean-checksum;
+    rdfs:label "bin/lean, executed file of the Lean 4.15.0 Linux release"@en .
+  
+  sub:bin-lean-checksum a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215" .
+  
+  sub:claude-opus-5-5 a prov:SoftwareAgent;
+    rdfs:label "Claude Opus 5.5";
+    schema:provider <https://www.anthropic.com>;
+    schema:softwareVersion "claude-opus-5-5" .
+  
+  sub:libleanshared a prov:Entity;
+    dct:isPartOf <https://w3id.org/np/RAviw0zMX_9gR9V3ftSPFzgSXO5oGfXNIlrY8M0XaS-gU/Lean-tarball>;
+    spdx:checksum sub:libleanshared-checksum;
+    rdfs:label "lib/lean/libleanshared.so, executed file of the Lean 4.15.0 Linux release"@en .
+  
+  sub:libleanshared-checksum a spdx:Checksum;
+    spdx:algorithm spdx:checksumAlgorithm_sha256;
+    spdx:checksumValue "a291f9f84a2d68fa7e2631613a64b75270c256243cedffb194d4440324239b56" .
+}
+
+sub:provenance {
+  sub:activity a prov:Activity;
+    faia_ont:activityCode "https://w3id.org/faia-framework/faia_vocab/Contribution"^^xsd:anyURI;
+    faia_ont:faiaFlag "https://w3id.org/faia-framework/faia_vocab/AAC"^^xsd:anyURI;
+    faia_ont:systemAttribution "Claude Opus 5.5";
+    faia_ont:systemVersion "claude-opus-5-5" .
+  
+  sub:assertion prov:wasAttributedTo orcid:0000-0001-8888-635X;
+    prov:wasGeneratedBy sub:activity .
+}
+
+sub:pubinfo {
+  this: dct:conformsTo <https://w3id.org/np/RAYTT7oW0dbPdx3PqIA1m9XBLRGYVqmAhzLY7vLTMG1GI>;
+    dct:created "2026-12-07T13:16:31.138+01:00"^^xsd:dateTime;
+    dct:creator orcid:0000-0001-8888-635X;
+    dct:license <https://creativecommons.org/licenses/by/4.0/>;
+    npx:hasNanopubType npfdo:FDORecord;
+    npx:introduces sub:CR-4;
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
+      <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAQV2LjRzG8BQ8wXb6Kbyytc8vVAUeS4pFdoOkG2WA_yI/template>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RA5OrG1-PCAa3Z4kTLKTxq8lhgNAsopAtQM5h0-xj3MSA/template> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD3w/IUb755GIzp3ueODYkgELhyq4Clygb5Kspge50xo+n8uC/IvXwi+ukRjEpdfX/JZ09yKUCJ2AMMr/QchrsP1Xhg9Q3fEZ4E12XqFd5jX00Qs0K5XZwjBaV8NdDTJW9I4gpcyh0cry7hSBAWHkXEkqbK+lQvR4UFAKejFq6u/wIDAQAB";
+    npx:hasSignature "kCJI8oEi8olcs3i8FaCZMH2tgKZBQ/fRRJV8/rmTwbMAqHEdOjG9xlyV7Bk5VXL1KADdOxREjTSutgLDxJ/q0AsqaDZYoqBKOQpUcb3YKNWUg3SyQq47TudP/myvlpEEU46t7oj2L+gw+kQaHkuJIV5SOgOW2AMbll9eK2iZ8T0=";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0001-8888-635X .
+}
